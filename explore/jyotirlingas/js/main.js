@@ -21,42 +21,9 @@
     }
   }
 
-  function setLanguage(language) {
-    const isBengali = language === "bn";
-    const languageButton = document.getElementById("langToggle");
+  function setLanguage(language) { /* URL determines the page language. */ }
 
-    document.querySelectorAll(".en").forEach((element) => {
-      element.classList.toggle("hidden", isBengali);
-    });
-
-    document.querySelectorAll(".bn").forEach((element) => {
-      element.classList.toggle("hidden", !isBengali);
-    });
-
-    document.documentElement.lang = isBengali ? "bn" : "en";
-
-    if (languageButton) {
-      languageButton.textContent = isBengali ? "English" : "বাংলা";
-      languageButton.setAttribute("aria-pressed", String(isBengali));
-      languageButton.setAttribute(
-        "aria-label",
-        isBengali ? "Switch language to English" : "Switch language to Bengali",
-      );
-    }
-
-    safeStorageSet(LANGUAGE_KEY, isBengali ? "bn" : "en");
-  }
-
-  function initializeLanguage() {
-    const languageButton = document.getElementById("langToggle");
-    const savedLanguage = safeStorageGet(LANGUAGE_KEY) === "bn" ? "bn" : "en";
-
-    setLanguage(savedLanguage);
-
-    languageButton?.addEventListener("click", () => {
-      setLanguage(document.documentElement.lang === "bn" ? "en" : "bn");
-    });
-  }
+  function initializeLanguage() { /* URL determines the page language. */ }
 
   function initializeOptionalNavigationInclude() {
     const placeholder = document.getElementById("nav-placeholder");
